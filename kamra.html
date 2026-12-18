@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Z Gen Tanya – Tanyasi Kamra</title>
+  <style>
+    :root {
+      --bg: #f6f5ef;
+      --surface: #ffffff;
+      --surface-alt: #f4f6f1;
+      --cream: #faf7ef;
+      --border: #dce3d8;
+      --text: #1f2d24;
+      --muted: #5d6e63;
+      --sage-dark: #2d4c39;
+      --sage: #4a7259;
+      --sage-soft: #e6efe8;
+      --terra: #a65437;
+      --terra-soft: #faefe9;
+      --amber: #9e6a1d;
+      --amber-soft: #fdf5e4;
+      --red: #b42318;
+      --red-soft: #fef3f2;
+      --radius: 14px;
+      --shadow: 0 3px 14px rgba(31, 45, 36, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 64px;
+    }
+    header {
+      background: linear-gradient(135deg, var(--sage-dark), var(--sage));
+      color: #fff;
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 3px 14px rgba(31, 45, 36, 0.14);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand h1 { margin: 0; font-size: 1.2rem; letter-spacing: 0.2px; }
+    .brand p { margin: 2px 0 0; font-size: 0.8rem; opacity: 0.9; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill-btn {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+    .pill-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .pill-btn.cart-cta {
+      background: var(--cream);
+      color: var(--sage-dark);
+      border-color: var(--cream);
+      font-weight: 700;
+    }
+    .pill-btn.cart-cta:hover { background: #fff; }
+    .sync-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #86efac; display: inline-block;
+    }
+    .sync-dot.local { background: #fde68a; }
+    .sync-dot.err { background: #fca5a5; }
+
+    nav.tabs {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      white-space: nowrap;
+      padding: 0 12px;
+    }
+    .tabs-inner { max-width: 1180px; margin: 0 auto; display: flex; gap: 6px; }
+    .tab-btn {
+      border: none; background: transparent; padding: 13px 14px;
+      font-size: 0.88rem; font-weight: 700; color: var(--muted);
+      cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.15s;
+    }
+    .tab-btn:hover { color: var(--sage-dark); background: var(--surface-alt); }
+    .tab-btn.active { color: var(--sage-dark); border-bottom-color: var(--sage); }
+
+    main { max-width: 1180px; margin: 18px auto; padding: 0 14px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 8px;
+      margin-bottom: 12px; padding-bottom: 9px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-header h2 { margin: 0; font-size: 1.05rem; color: var(--sage-dark); }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      align-items: center; margin-bottom: 14px;
+    }
+    .toolbar input[type="text"] { flex: 1 1 220px; min-width: 180px; }
+    .filter-pill {
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); padding: 7px 13px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .filter-pill.active {
+      background: var(--sage-dark); color: #fff; border-color: var(--sage-dark);
+    }
+
+    .btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 8px 13px; border-radius: 9px; font-size: 0.85rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      gap: 6px; transition: all 0.15s;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn-primary { background: var(--sage); color: #fff; border-color: var(--sage); }
+    .btn-primary:hover { background: var(--sage-dark); }
+    .btn-terra { background: var(--terra); color: #fff; border-color: var(--terra); }
+    .btn-terra:hover { background: #8c4228; }
+    .btn-sm { padding: 5px 10px; font-size: 0.79rem; }
+    .btn-lg { padding: 12px 18px; font-size: 0.96rem; width: 100%; }
+
+    input[type="text"], input[type="tel"], input[type="email"], input[type="number"], input[type="date"], select, textarea {
+      width: 100%; padding: 9px 11px; border: 1.5px solid var(--border);
+      border-radius: 9px; font-size: 0.9rem; background: var(--cream);
+      color: var(--text); font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--sage); background: #fff; }
+    label.field-label {
+      display: block; font-size: 0.79rem; font-weight: 700;
+      color: var(--muted); margin-bottom: 4px;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 980px) { .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .catalog-grid { grid-template-columns: minmax(0, 1fr); } }
+
+    .prod-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 11px;
+    }
+    .prod-card.basket {
+      border-top: 4px solid var(--sage);
+      background: linear-gradient(180deg, #ffffff 0%, #f9fbf7 100%);
+    }
+    .prod-card.preorder-card {
+      border-top: 3px solid var(--terra);
+    }
+    .prod-top { display: flex; align-items: flex-start; gap: 11px; }
+    .visual-box {
+      width: 56px; height: 56px; border-radius: 12px;
+      background: var(--cream); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; flex-shrink: 0;
+    }
+    .visual-box svg { width: 48px; height: 48px; display: block; }
+    .prod-title { font-size: 0.98rem; font-weight: 800; color: var(--sage-dark); line-height: 1.25; }
+    .prod-sub { font-size: 0.79rem; color: var(--muted); margin-top: 2px; }
+    .badge {
+      display: inline-block; padding: 2px 9px; border-radius: 999px;
+      font-size: 0.73rem; font-weight: 700; white-space: nowrap;
+    }
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .badge-warn { background: var(--amber-soft); color: #92400e; }
+    .badge-terra { background: var(--terra-soft); color: var(--terra); }
+    .badge-out { background: #ecefe9; color: #5a6b5f; }
+    .badge-sage { background: var(--sage-soft); color: var(--sage-dark); }
+
+    .trans-box {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 9px; padding: 8px 10px; font-size: 0.77rem;
+      color: var(--muted); display: flex; flex-direction: column; gap: 3px;
+    }
+    .progress-track {
+      width: 100%; height: 7px; background: #e1e8df;
+      border-radius: 999px; overflow: hidden; margin-top: 4px;
+    }
+    .progress-fill { height: 100%; background: var(--sage); border-radius: 999px; }
+    .progress-fill.aging { background: var(--terra); }
+
+    .price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-top: 4px; }
+    .price-val { font-size: 1.15rem; font-weight: 800; color: var(--text); }
+
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+    @media (max-width: 820px) { .two-col { grid-template-columns: minmax(0, 1fr); } }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-bottom: 12px; }
+    @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-full { grid-column: 1 / -1; }
+    .hint { font-size: 0.8rem; color: var(--muted); }
+
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0;
+      background: rgba(20, 31, 24, 0.55); z-index: 100;
+      align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border-radius: 16px;
+      max-width: 560px; width: 100%; max-height: 92vh;
+      overflow-y: auto; padding: 20px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal h3 { margin: 0 0 8px; color: var(--sage-dark); }
+
+    .toast-stack {
+      position: fixed; bottom: 16px; right: 16px; z-index: 200;
+      display: flex; flex-direction: column; gap: 8px; max-width: 340px;
+    }
+    .toast {
+      background: var(--sage-dark); color: #fff; padding: 11px 15px;
+      border-radius: 10px; font-size: 0.85rem; font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+    .toast.warn { background: var(--terra); }
+
+    .event-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 15px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .date-badge {
+      width: 52px; height: 54px; border-radius: 11px;
+      background: var(--sage); color: #fff;
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; flex-shrink: 0;
+    }
+    .date-badge span { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.4px; }
+    .date-badge strong { font-size: 1.15rem; line-height: 1.1; }
+
+    .vote-option-btn {
+      width: 100%; text-align: left; background: var(--cream);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px 12px; margin-bottom: 8px; cursor: pointer; transition: all 0.15s;
+    }
+    .vote-option-btn:hover { border-color: var(--sage); background: var(--sage-soft); }
+
+    footer {
+      max-width: 1180px; margin: 24px auto 0; padding: 16px 14px 0;
+      border-top: 1px solid var(--border); display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 10px;
+      font-size: 0.8rem; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1 id="brandTitle">🌿 Z Gen Tanya – Tanyasi Kamra</h1>
+      <p id="brandSub">Kézműves tejtermékek • Vegyszermentes kertészet • Jászfelsőszentgyörgy, Hatvan, Jászberény</p>
+    </div>
+    <div class="header-actions">
+      <button class="pill-btn cart-cta" onclick="openCartModal()">🛒 Kosár (<span id="cartCountBadge">0</span>)</button>
+      <button class="pill-btn" onclick="pullFromCloud(false)" title="Friss készlet letöltése"><span id="syncDot" class="sync-dot local"></span> Frissítés</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-tab="catalog" onclick="switchTab('catalog')">🧀 Kínálat & Kosarak</button>
+    <button class="tab-btn" data-tab="events" onclick="switchTab('events')">📅 Rendezvények</button>
+    <button class="tab-btn" data-tab="surplus" onclick="switchTab('surplus')">🗳️ Felesleg szavazás</button>
+    <button class="tab-btn" data-tab="feedback" onclick="switchTab('feedback')">⭐ Vélemények</button>
+  </div>
+</nav>
+
+<main>
+  <!-- 1. KÍNÁLAT & KOSARAK -->
+  <section id="tab-catalog" class="tab-panel active">
+    <div class="toolbar">
+      <input type="text" id="catSearchInput" placeholder="🔍 Keresés termékre, sajtra, zöldségre..." oninput="onCatSearch(this)" />
+      <button class="filter-pill active" id="filtAll" onclick="setCatOrigin('ALL')">Minden</button>
+      <button class="filter-pill" id="filtAnimal" onclick="setCatOrigin('Állati eredetű')">🥛 Tej, sajt, tojás</button>
+      <button class="filter-pill" id="filtPlant" onclick="setCatOrigin('Növényi eredetű')">🥕 Zöldségek</button>
+      <button class="filter-pill" id="filtStock" onclick="toggleOnlyStock()">✅ Csak készleten</button>
+    </div>
+
+    <div id="catalogContainer"></div>
+  </section>
+
+  <!-- 2. RENDEZVÉNYEK -->
+  <section id="tab-events" class="tab-panel">
+    <div id="eventsContainer"></div>
+  </section>
+
+  <!-- 3. FELESLEG SZAVAZÁS -->
+  <section id="tab-surplus" class="tab-panel">
+    <div id="surplusContainer"></div>
+  </section>
+
+  <!-- 4. VÉLEMÉNYEK -->
+  <section id="tab-feedback" class="tab-panel">
+    <div id="feedbackContainer"></div>
+  </section>
+</main>
+
+<footer>
+  <div id="footerInfo">Z Gen Tanya – Családi Őstermelői Gazdaság • Jászfelsőszentgyörgy</div>
+  <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+    <button class="btn btn-sm" onclick="openGdprModal()">🔒 Adatkezelési Tájékoztató (GDPR)</button>
+  </div>
+</footer>
+
+<!-- KOSÁR & PÉNZTÁR MODAL -->
+<div id="cartModal" class="modal-backdrop" onclick="if(event.target===this) closeCartModal()">
+  <div class="modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3>🛒 Kosarad & Rendelés leadása</h3>
+      <button class="btn btn-sm" onclick="closeCartModal()">✕</button>
+    </div>
+    <div id="cartModalBody"></div>
+  </div>
+</div>
+
+<!-- RENDEZVÉNY JELENTKEZÉS MODAL -->
+<div id="eventRegModal" class="modal-backdrop" onclick="if(event.target===this) closeEventRegModal()">
+  <div class="modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 id="evRegTitle">📅 Jelentkezés programra</h3>
+      <button class="btn btn-sm" onclick="closeEventRegModal()">✕</button>
+    </div>
+    <input type="hidden" id="evRegId" />
+    <div class="form-grid">
+      <div class="form-full">
+        <label class="field-label">Neved *</label>
+        <input type="text" id="evRegName" placeholder="Teljes neved" />
+      </div>
+      <div>
+        <label class="field-label">Telefonszám vagy e-mail *</label>
+        <input type="text" id="evRegContact" placeholder="+36 30 ... / email@..." />
+      </div>
+      <div>
+        <label class="field-label">Létszám (fő)</label>
+        <input type="number" id="evRegGuests" min="1" max="15" value="1" />
+      </div>
+      <div class="form-full">
+        <label class="field-label">Megjegyzés (opcionális)</label>
+        <input type="text" id="evRegNote" placeholder="Pl. gyerekkel érkezünk, ételérzékenység..." />
+      </div>
+    </div>
+    <label style="display:flex; gap:8px; align-items:flex-start; font-size:0.8rem; margin-bottom:12px; cursor:pointer;">
+      <input type="checkbox" id="evRegGdpr" style="width:17px;height:17px;accent-color:var(--sage);margin-top:2px;" />
+      <span>Elfogadom az <a href="javascript:void(0)" onclick="openGdprModal()" style="color:var(--sage-dark);font-weight:700;">Adatkezelési Tájékoztatót</a>.</span>
+    </label>
+    <button class="btn btn-primary btn-lg" onclick="submitEventRegistration()">✅ Jelentkezés beküldése</button>
+  </div>
+</div>
+
+<!-- GDPR MODAL -->
+<div id="gdprModal" class="modal-backdrop" onclick="if(event.target===this) closeGdprModal()">
+  <div class="modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3>🔒 Adatkezelési Tájékoztató (GDPR)</h3>
+      <button class="btn btn-sm" onclick="closeGdprModal()">✕</button>
+    </div>
+    <div id="gdprModalBody" style="display:flex; flex-direction:column; gap:10px; font-size:0.86rem;"></div>
+    <div style="display:flex; justify-content:flex-end; margin-top:12px;">
+      <button class="btn btn-primary" onclick="closeGdprModal()">Bezárás</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastStack" class="toast-stack"></div>
+
+<script>
+// Opcionális beégetett Google Apps Script URL (ha beírod, a sima kamra.html link is rögtön csatlakozik):
+const EMBEDDED_SCRIPT_URL = "";
+
+const MY_VOTES_KEY = "tanya_my_votes_v1";
+
+let scriptUrl = "";
+let state = getFallbackState();
+let cart = [];
+let catOriginFilter = "ALL";
+let catOnlyStock = false;
+let catSearch = "";
+
+function todayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function addDaysToDateStr(dateStr, days) {
+  if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return "";
+  const d = new Date(dateStr + "T00:00:00");
+  if (isNaN(d)) return "";
+  d.setDate(d.getDate() + (Number(days) || 0));
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function diffDaysStr(fromStr, toStr) {
+  if (!fromStr || !toStr) return null;
+  const a = new Date(fromStr + "T00:00:00");
+  const b = new Date(toStr + "T00:00:00");
+  if (isNaN(a) || isNaN(b)) return null;
+  return Math.round((b - a) / 86400000);
+}
+
+function fmt(n, dec = 0) {
+  return (Number(n) || 0).toLocaleString("hu-HU", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+}
+
+function esc(str) {
+  return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+}
+
+function showToast(msg, kind = "ok") {
+  const stack = document.getElementById("toastStack");
+  if (!stack) return;
+  const el = document.createElement("div");
+  el.className = "toast" + (kind === "warn" ? " warn" : "");
+  el.textContent = msg;
+  stack.appendChild(el);
+  setTimeout(() => { el.remove(); }, 3800);
+}
+
+function getFallbackState() {
+  return {
+    activeYear: new Date().getFullYear(),
+    planYear: new Date().getFullYear() + 1,
+    gardenViewYear: new Date().getFullYear() + 1,
+    animalProdCols: [
+      { key: "masni", label: "Masni (L)", unit: "L", rawCategory: "Nyers tehéntej" },
+      { key: "tyuktojas", label: "Tyúktojás (db)", unit: "db", rawCategory: "Tyúktojás" }
+    ],
+    animalProd: [{ date: todayStr(), masni: 25, tyuktojas: 30 }],
+    animalLog: [],
+    gardenLog: [],
+    gardenHarvest: [],
+    gardenPlansByYear: {},
+    processing: [
+      { batch: "FD-2026-001", date: todayStr(), readyDate: addDaysToDateStr(todayStr(), 14), cat: "Tejfeldolgozás", raw: "Nyers tehéntej", rawQty: 30, rawUnit: "L", prod: "Trappista sajt (félkemény)", prodQty: 3.1, prodUnit: "kg", status: "Érlelés alatt", note: "Pince 12°C" },
+      { batch: "FD-2026-002", date: todayStr(), readyDate: todayStr(), cat: "Tejfeldolgozás", raw: "Nyers tehéntej", rawQty: 25, rawUnit: "L", prod: "Füstölt parenyica", prodQty: 2.4, prodUnit: "kg", status: "Kész / Raktáron", note: "Bükkfa hideg füst" }
+    ],
+    procLog: [],
+    productPrices: {
+      "Nyers tehéntej": 550, "Tyúktojás": 110,
+      "Trappista sajt (félkemény)": 4800, "Füstölt parenyica": 5400, "Görög joghurt + kefir": 1400
+    },
+    productOrderConfig: {
+      "Tyúktojás": { step: 10, unit: "db" },
+      "Kacsatojás": { step: 6, unit: "db" },
+      "Trappista sajt (félkemény)": { step: 0.5, unit: "kg" },
+      "Füstölt parenyica": { step: 0.5, unit: "kg" },
+      "Füstölt házi kolbász": { step: 0.5, unit: "kg" }
+    },
+    basketTemplates: [
+      { name: "Kis tanyasi csomag", price: 6500, items: [{ product: "Nyers tehéntej", qty: 2 }, { product: "Füstölt parenyica", qty: 0.4 }, { product: "Tyúktojás", qty: 10 }] },
+      { name: "Nagy tanyasi csomag", price: 11800, items: [{ product: "Nyers tehéntej", qty: 4 }, { product: "Füstölt parenyica", qty: 0.8 }, { product: "Tyúktojás", qty: 20 }] }
+    ],
+    sales: [],
+    customers: [],
+    hiddenProducts: [],
+    gdprConfig: {
+      controllerName: "Z Gen Tanya – Családi Őstermelői Gazdaság",
+      address: "5130 Jászfelsőszentgyörgy, Tanya",
+      email: "info@zgentanya.hu",
+      phone: "+36 30 000 0000",
+      felir: "AA-0000000"
+    },
+    surplusVotes: {},
+    customerFeedback: [],
+    events: []
+  };
+}
+
+function initConfig() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const paramUrl = params.get("url");
+    if (paramUrl && paramUrl.startsWith("https://script.google.com/")) {
+      scriptUrl = paramUrl.trim();
+      localStorage.setItem("tanya_script_url", scriptUrl);
+    } else {
+      scriptUrl = EMBEDDED_SCRIPT_URL || localStorage.getItem("tanya_script_url") || "";
+    }
+    const cached = localStorage.getItem("tanya_state_v2");
+    if (cached) {
+      const parsed = JSON.parse(cached);
+      if (parsed && typeof parsed === "object") {
+        state = Object.assign(getFallbackState(), parsed);
+      }
+    }
+  } catch (e) {}
+}
+
+function setSyncDot(mode) {
+  const dot = document.getElementById("syncDot");
+  if (!dot) return;
+  dot.className = "sync-dot" + (mode === "local" ? " local" : (mode === "err" ? " err" : ""));
+}
+
+async function pullFromCloud(silent = true) {
+  if (!scriptUrl) {
+    setSyncDot("local");
+    if (!silent) showToast("Helyi mód aktív (nincs Google Script link megadva).", "warn");
+    return;
+  }
+  try {
+    const bust = scriptUrl + (scriptUrl.includes("?") ? "&" : "?") + "t=" + Date.now();
+    const res = await fetch(bust, { cache: "no-store" });
+    const remote = await res.json();
+    if (remote && typeof remote === "object" && (remote.animalsByYear || remote.processing || remote.basketTemplates)) {
+      state = Object.assign(getFallbackState(), remote);
+      try { localStorage.setItem("tanya_state_v2", JSON.stringify(state)); } catch (e) {}
+      setSyncDot("ok");
+      renderAll();
+      if (!silent) showToast("Friss készlet és kínálat betöltve!", "ok");
+    }
+  } catch (e) {
+    setSyncDot("err");
+    if (!silent) showToast("Nem sikerült frissíteni a felhőből.", "warn");
+  }
+}
+
+async function postCloudAction(payload) {
+  try { localStorage.setItem("tanya_state_v2", JSON.stringify(state)); } catch (e) {}
+  if (!scriptUrl) return { status: "local" };
+  try {
+    const res = await fetch(scriptUrl, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    return await res.json();
+  } catch (e) {
+    return { status: "error" };
+  }
+}
+
+function switchTab(tabId) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabId));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ============================================================================
+// CATALOG BUILDER
+// ============================================================================
+function isHiddenProduct(name) {
+  const low = String(name || "").trim().toLowerCase();
+  return (state.hiddenProducts || []).some(h => String(h || "").trim().toLowerCase() === low);
+}
+
+function getSoldMap() {
+  const sold = {};
+  const add = (p, q) => { if (p) sold[p] = (sold[p] || 0) + (Number(q) || 0); };
+  (state.sales || []).forEach(s => {
+    const q = Number(s.qty) || 0;
+    if (q <= 0) return;
+    if (s.type === "Kosár / Csomag") {
+      const tpl = (state.basketTemplates || []).find(b => b.name === s.item);
+      if (tpl && Array.isArray(tpl.items)) tpl.items.forEach(bi => add(bi.product, q * (Number(bi.qty) || 0)));
+    } else {
+      add(s.item, q);
+    }
+  });
+  return sold;
+}
+
+function renderPlantSvg(name, stage) {
+  const s = (name || "").toLowerCase();
+  const st = Math.max(0, Math.min(4, Number(stage) || 0));
+  const soil = `<ellipse cx="32" cy="56" rx="22" ry="4" fill="#d7dfd5"/>`;
+  if (st <= 1) return `<svg viewBox="0 0 64 64" fill="none">${soil}<path d="M32 55 V40" stroke="#4a7259" stroke-width="2.5" stroke-linecap="round"/><path d="M32 42 C24 41 21 34 26 32 C30 31 32 37 32 42 Z" fill="#6b9679"/><path d="M32 42 C40 41 43 34 38 32 C34 31 32 37 32 42 Z" fill="#4a7259"/></svg>`;
+  const ripe = st === 4;
+  if (s.includes("paradicsom")) {
+    const fc = ripe ? "#d94e34" : "#8fb379";
+    return `<svg viewBox="0 0 64 64" fill="none">${soil}<path d="M32 55 V16 M32 40 L20 32 M32 34 L45 28" stroke="#2d4c39" stroke-width="2.5" stroke-linecap="round"/><circle cx="22" cy="40" r="${ripe ? 7.5 : 5.5}" fill="${fc}"/><circle cx="42" cy="37" r="${ripe ? 7 : 5}" fill="${fc}"/><circle cx="32" cy="24" r="${ripe ? 6 : 4}" fill="${ripe ? '#e66047' : '#a4c48f'}"/></svg>`;
+  }
+  if (s.includes("répa")) return `<svg viewBox="0 0 64 64" fill="none">${soil}<path d="M32 28 C25 18 19 16 17 18 M32 28 V10 M32 28 C39 18 45 16 47 18" stroke="#4a7259" stroke-width="3" stroke-linecap="round"/><path d="M23 28 Q32 25 41 28 L34 56 Q32 59 30 56 Z" fill="${ripe ? '#e07a2e' : '#e8b37b'}"/></svg>`;
+  if (s.includes("cékla")) return `<svg viewBox="0 0 64 64" fill="none">${soil}<path d="M32 30 C24 20 18 14 22 11 M32 30 C40 20 46 14 42 11" stroke="#4a7259" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="42" r="${ripe ? 12 : 8.5}" fill="${ripe ? '#8c2649' : '#b56982'}"/></svg>`;
+  if (s.includes("paprika")) return `<svg viewBox="0 0 64 64" fill="none">${soil}<path d="M32 55 V20 M32 30 L22 25 M32 28 L42 24" stroke="#2d4c39" stroke-width="2.5" stroke-linecap="round"/><path d="M22 27 C17 27 16 40 21 44 C25 46 27 36 25 28 Z" fill="${ripe ? '#d94e34' : '#6ea168'}"/><path d="M42 26 C47 26 48 39 43 43 C39 45 37 35 39 27 Z" fill="${ripe ? '#e5a93c' : '#6ea168'}"/></svg>`;
+  return `<svg viewBox="0 0 64 64" fill="none">${soil}<path d="M32 54 C14 52 10 34 20 24 C26 18 30 28 32 36 Z" fill="#4a7259"/><path d="M32 54 C50 52 54 34 44 24 C38 18 34 28 32 36 Z" fill="#2d4c39"/><path d="M32 54 C22 44 22 22 32 16 C42 22 42 44 32 54 Z" fill="${ripe ? '#79a886' : '#6b9679'}"/></svg>`;
+}
+
+function formatOrderStepQty(n) {
+  const v = Math.round((Number(n) || 0) * 100) / 100;
+  if (Math.abs(v - Math.round(v)) < 0.001) return fmt(v, 0);
+  if (Math.abs(v * 10 - Math.round(v * 10)) < 0.01) return fmt(v, 1);
+  return fmt(v, 2);
+}
+
+function getProductOrderCfg(prodName, defaultUnit = "db") {
+  const key = String(prodName || "").trim();
+  const cfg = (state.productOrderConfig && state.productOrderConfig[key]) || {};
+  const unit = (cfg.unit && String(cfg.unit).trim()) ? String(cfg.unit).trim() : (defaultUnit || "db");
+  const rawStep = Number(cfg.step);
+  const step = (rawStep > 0) ? rawStep : (unit === "kg" ? 0.5 : 1);
+  return { step, unit };
+}
+
+function buildCatalog() {
+  const soldMap = getSoldMap();
+  const procRawMap = {};
+  (state.processing || []).forEach(p => {
+    const k = (p.raw || "").trim().toLowerCase();
+    if (k) procRawMap[k] = (procRawMap[k] || 0) + (Number(p.rawQty) || 0);
+  });
+  const today = todayStr();
+  const items = [];
+
+  // 1. Tanyasi kosarak
+  (state.basketTemplates || []).forEach(b => {
+    if (!b || !b.name || isHiddenProduct(b.name)) return;
+    const desc = (b.items || []).map(i => `${i.qty} ${i.product}`).join(", ");
+    items.push({
+      name: b.name,
+      subtitle: desc || "Heti válogatott tanyasi csomag",
+      origin: "Állati eredetű",
+      type: "Kosár / Csomag",
+      unit: "csomag",
+      price: Number(b.price) || 0,
+      available: 99,
+      status: "Rendelhető (1 / 2 / 4 alkalom)",
+      statusType: "stock",
+      isBasket: true,
+      emoji: "🧺",
+      transLines: ["Tartalom: " + (desc || "tanyasi válogatás")]
+    });
+  });
+
+  // 2. Nyers állati termékek (tej, tojás)
+  const catTotals = {};
+  (state.animalProdCols || []).forEach(col => {
+    const cat = (col.rawCategory || col.label || col.key).trim();
+    const sum = (state.animalProd || []).reduce((a, r) => a + (Number(r[col.key]) || 0), 0);
+    if (!catTotals[cat]) catTotals[cat] = { total: 0, unit: col.unit || "db" };
+    catTotals[cat].total += sum;
+  });
+  Object.entries(catTotals).forEach(([name, info]) => {
+    if (isHiddenProduct(name)) return;
+    const used = procRawMap[name.toLowerCase()] || 0;
+    const sold = soldMap[name] || 0;
+    const avail = Math.max(0, info.total - used - sold);
+    const price = Number((state.productPrices || {})[name]) || 0;
+    items.push({
+      name,
+      subtitle: "Friss, napi termelésből",
+      origin: "Állati eredetű",
+      type: "Egyedi termék",
+      unit: info.unit || "db",
+      price,
+      available: avail,
+      status: avail > 0 ? `Készleten (${fmt(avail, 1)} ${info.unit})` : "Nincs készleten – Előrendelhető",
+      statusType: avail > 0 ? "stock" : "out",
+      emoji: name.toLowerCase().includes("tojás") ? "🥚" : "🥛",
+      transLines: [name.toLowerCase().includes("tej") ? "100% kezeletlen, frissen hűtött nyerstej" : "Szabadtartású házi tojás"]
+    });
+  });
+
+  // 3. Feldolgozott termékek (sajtok, joghurt, kolbász)
+  const procAgg = {};
+  (state.processing || []).forEach(p => {
+    const name = (p.prod || "").trim();
+    if (!name || isHiddenProduct(name)) return;
+    if (!procAgg[name]) {
+      procAgg[name] = { name, cat: p.cat || "", raw: p.raw || "", rawQty: 0, prodQty: 0, readyQty: 0, agingQty: 0, unit: p.prodUnit || "kg", readyDate: "", startDate: "", note: p.note || "" };
+    }
+    const ag = procAgg[name];
+    ag.rawQty += Number(p.rawQty) || 0;
+    ag.prodQty += Number(p.prodQty) || 0;
+    if (p.status === "Érlelés alatt") {
+      ag.agingQty += Number(p.prodQty) || 0;
+      if (p.readyDate && (!ag.readyDate || p.readyDate < ag.readyDate)) { ag.readyDate = p.readyDate; ag.startDate = p.date || ""; }
+    } else if (p.status === "Kész / Raktáron") {
+      ag.readyQty += Number(p.prodQty) || 0;
+    }
+  });
+
+  Object.values(procAgg).forEach(ag => {
+    const sold = soldMap[ag.name] || 0;
+    const readyAvail = Math.max(0, ag.readyQty - sold);
+    const price = Number((state.productPrices || {})[ag.name]) || 0;
+    const isMilk = (ag.raw || "").toLowerCase().includes("tej") || (ag.cat || "").toLowerCase().includes("tej");
+    const ratio = ag.prodQty > 0 ? ag.rawQty / ag.prodQty : 0;
+    const isAnimal = isMilk || ag.cat.toLowerCase().includes("hús") || ag.name.toLowerCase().includes("sajt") || ag.name.toLowerCase().includes("kolbász") || ag.name.toLowerCase().includes("joghurt");
+
+    let status = "Nincs készleten – Előrendelhető", statusType = "out", agingPct = 0, agingTxt = "";
+    if (readyAvail > 0) {
+      status = `Készleten (${fmt(readyAvail, 1)} ${ag.unit})`;
+      statusType = "stock";
+    } else if (ag.agingQty > 0) {
+      const rem = ag.readyDate ? diffDaysStr(today, ag.readyDate) : null;
+      const span = (ag.startDate && ag.readyDate) ? Math.max(1, diffDaysStr(ag.startDate, ag.readyDate)) : 21;
+      const el = ag.startDate ? Math.max(0, diffDaysStr(ag.startDate, today)) : 7;
+      agingPct = Math.max(12, Math.min(95, Math.round((el / span) * 100)));
+      status = ag.readyDate ? `Érlelés alatt (kész: ${ag.readyDate})` : "Érlelés alatt – Előrendelhető";
+      statusType = "aging";
+      agingTxt = rem !== null && rem > 0 ? `Még kb. ${rem} nap érés (${ag.readyDate})` : "Hamarosan kész!";
+    }
+
+    const low = ag.name.toLowerCase();
+    const emoji = low.includes("kolbász") ? "🥓" : (low.includes("joghurt") || low.includes("kefir") ? "🥣" : "🧀");
+    items.push({
+      name: ag.name,
+      subtitle: ag.note || ag.cat || "Kézműves feldolgozás",
+      origin: isAnimal ? "Állati eredetű" : "Növényi eredetű",
+      type: "Egyedi termék",
+      unit: ag.unit,
+      price,
+      available: readyAvail,
+      status,
+      statusType,
+      agingPct,
+      agingTxt,
+      emoji,
+      transLines: [isMilk ? `Alapanyag: ~${fmt(ratio, 1)} L saját nyerstej / ${ag.unit}` : `Alapanyag: ${ag.raw || "saját alapanyag"}`]
+    });
+  });
+
+  // 4. Kertészeti zöldségek (szüret + vetésterv)
+  const harvMap = {};
+  (state.gardenHarvest || []).forEach(h => {
+    const k = (h.crop || "").trim();
+    if (!k) return;
+    if (!harvMap[k]) harvMap[k] = { qty: 0, unit: h.unit || "kg", variety: h.variety || "" };
+    harvMap[k].qty += Number(h.qty) || 0;
+  });
+  const planYears = Object.keys(state.gardenPlansByYear || {}).sort();
+  const yr = state.gardenPlansByYear && state.gardenPlansByYear[String(state.gardenViewYear)]
+    ? String(state.gardenViewYear)
+    : (planYears[planYears.length - 1] || "");
+  const plan = (state.gardenPlansByYear && yr) ? (state.gardenPlansByYear[yr] || []) : [];
+  const seenPlant = new Set();
+
+  plan.forEach(g => {
+    const name = (g.species || g.crop || "").trim();
+    if (!name || seenPlant.has(name.toLowerCase()) || isHiddenProduct(name)) return;
+    seenPlant.add(name.toLowerCase());
+    const hi = harvMap[name] || { qty: 0, unit: g.yieldUnit || "kg", variety: g.variety || "" };
+    const used = procRawMap[name.toLowerCase()] || 0;
+    const sold = soldMap[name] || 0;
+    const avail = Math.max(0, hi.qty - used - sold);
+    const price = Number((state.productPrices || {})[name]) || 0;
+    const dHarv = g.harv ? diffDaysStr(today, g.harv) : null;
+    const stage = avail > 0 ? 4 : (dHarv !== null && dHarv <= 20 ? 3 : 2);
+    const status = avail > 0
+      ? `Készleten (${fmt(avail, 1)} ${hi.unit})`
+      : (g.harv ? `Várható szüret: ${g.harv}` : "Nincs készleten – Előrendelhető");
+
+    items.push({
+      name,
+      subtitle: g.variety || hi.variety || "Vegyszermentes biointenzív kert",
+      origin: "Növényi eredetű",
+      type: "Egyedi termék",
+      unit: hi.unit || "kg",
+      price,
+      available: avail,
+      status,
+      statusType: avail > 0 ? "stock" : "growing",
+      isPlant: true,
+      plantStage: stage,
+      transLines: ["100% vegyszermentes, komposzton nevelt kertészet"]
+    });
+  });
+
+  return items.map(it => {
+    const oCfg = getProductOrderCfg(it.name, it.unit);
+    return Object.assign({}, it, {
+      unit: oCfg.unit,
+      orderStep: oCfg.step
+    });
+  });
+}
+
+// ============================================================================
+// RENDER CATALOG
+// ============================================================================
+function onCatSearch(el) {
+  const pos = el.selectionStart;
+  catSearch = el.value;
+  renderCatalog();
+  const inp = document.getElementById("catSearchInput");
+  if (inp) { inp.focus(); try { inp.setSelectionRange(pos, pos); } catch (e) {} }
+}
+
+function setCatOrigin(orig) {
+  catOriginFilter = orig;
+  document.getElementById("filtAll").classList.toggle("active", orig === "ALL");
+  document.getElementById("filtAnimal").classList.toggle("active", orig === "Állati eredetű");
+  document.getElementById("filtPlant").classList.toggle("active", orig === "Növényi eredetű");
+  renderCatalog();
+}
+
+function toggleOnlyStock() {
+  catOnlyStock = !catOnlyStock;
+  document.getElementById("filtStock").classList.toggle("active", catOnlyStock);
+  renderCatalog();
+}
+
+function renderCatalog() {
+  const all = buildCatalog();
+  const q = catSearch.trim().toLowerCase();
+  const list = all.filter(it => {
+    if (catOriginFilter !== "ALL" && it.origin !== catOriginFilter) return false;
+    if (catOnlyStock && it.statusType !== "stock") return false;
+    if (q && !`${it.name} ${it.subtitle} ${it.origin}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  const cont = document.getElementById("catalogContainer");
+  if (!list.length) {
+    cont.innerHTML = `<div class="card" style="text-align:center; padding:26px;">
+      <p class="hint" style="margin:0;">Nincs a szűrésnek megfelelő termék.</p>
+    </div>`;
+    return;
+  }
+
+  cont.innerHTML = `<div class="catalog-grid">${list.map(it => {
+    const isStock = it.statusType === "stock";
+    const bCls = isStock ? "badge-ok" : (it.statusType === "aging" ? "badge-terra" : (it.statusType === "growing" ? "badge-warn" : "badge-out"));
+    const visual = it.isPlant ? renderPlantSvg(it.name, it.plantStage) : (it.emoji || "🧀");
+    const stepQty = Number(it.orderStep) > 0 ? Number(it.orderStep) : ((it.unit === "kg") ? 0.5 : 1);
+    const stepLabel = `${formatOrderStepQty(stepQty)} ${it.unit}`;
+    const stepPackPrice = it.price > 0 ? Math.round(it.price * stepQty) : 0;
+    const cardCls = it.isBasket ? "prod-card basket" : (isStock ? "prod-card" : "prod-card preorder-card");
+
+    return `<div class="${cardCls}">
+      <div>
+        <div class="prod-top">
+          <div class="visual-box">${visual}</div>
+          <div style="min-width:0; flex:1;">
+            <div class="prod-title">${esc(it.name)}</div>
+            <div class="prod-sub">${esc(it.subtitle)}</div>
+            <div style="margin-top:5px; display:flex; gap:5px; flex-wrap:wrap;">
+              <span class="badge ${bCls}">${esc(it.status)}</span>
+              <span class="badge badge-sage">${esc(it.origin)}</span>
+            </div>
+          </div>
+        </div>
+        <div class="trans-box" style="margin-top:10px;">
+          ${(it.transLines || []).map(l => `<div>• ${esc(l)}</div>`).join("")}
+          ${it.statusType === "aging" ? `<div>⏳ ${esc(it.agingTxt)}</div><div class="progress-track"><div class="progress-fill aging" style="width:${it.agingPct}%"></div></div>` : ""}
+        </div>
+      </div>
+
+      <div>
+        <div class="price-row">
+          <div class="price-val">${it.price > 0 ? fmt(it.price, 0) + " Ft" : "Egyeztetés szerint"} <span class="hint">/ ${esc(it.unit)}</span></div>
+          ${stepQty !== 1 ? `<span class="badge badge-sage" title="Rendelési egység">📦 ${esc(stepLabel)}${stepPackPrice > 0 ? ` (${fmt(stepPackPrice, 0)} Ft)` : ""}</span>` : ""}
+        </div>
+        <div style="margin-top:8px;">
+          <button class="btn ${isStock ? 'btn-primary' : 'btn-terra'}" style="width:100%;"
+            data-name="${esc(it.name)}"
+            data-unit="${esc(it.unit)}"
+            data-price="${it.price}"
+            data-type="${esc(it.type)}"
+            data-origin="${esc(it.origin)}"
+            data-step="${stepQty}"
+            data-preorder="${isStock ? '0' : '1'}"
+            onclick="addToCartFromBtn(this)">
+            ${isStock ? `🛒 Kosárba (+${esc(stepLabel)})` : `⏳ Előrendelés (+${esc(stepLabel)})`}
+          </button>
+        </div>
+      </div>
+    </div>`;
+  }).join("")}</div>`;
+}
+
+// ============================================================================
+// CART & CHECKOUT (BOTH IN-STOCK AND PRE-ORDER SEAMLESSLY)
+// ============================================================================
+function addToCartFromBtn(btn) {
+  const name = btn.dataset.name;
+  const unit = btn.dataset.unit;
+  const price = Number(btn.dataset.price) || 0;
+  const type = btn.dataset.type || "Egyedi termék";
+  const origin = btn.dataset.origin || "Állati eredetű";
+  const step = Number(btn.dataset.step) || 1;
+  const isPreorder = btn.dataset.preorder === "1";
+
+  const ex = cart.find(c => c.name === name && c.isPreorder === isPreorder);
+  if (ex) ex.qty = Math.round((ex.qty + step) * 100) / 100;
+  else cart.push({ name, unit, price, type, origin, qty: step, step, isPreorder });
+  updateCartBadge();
+  showToast(isPreorder ? `⏳ ${name} előrendelésként a kosárba került!` : `🛒 ${name} a kosárba került!`, isPreorder ? "warn" : "ok");
+}
+
+function updateCartBadge() {
+  const el = document.getElementById("cartCountBadge");
+  if (el) el.textContent = cart.length;
+}
+
+function openCartModal() {
+  renderCartModal();
+  document.getElementById("cartModal").classList.add("open");
+}
+
+function closeCartModal() {
+  document.getElementById("cartModal").classList.remove("open");
+}
+
+function stepCartItem(idx, delta) {
+  const it = cart[idx];
+  if (!it) return;
+  it.qty = Math.round((it.qty + delta * (it.step || 1)) * 100) / 100;
+  if (it.qty <= 0) cart.splice(idx, 1);
+  updateCartBadge();
+  renderCartModal();
+}
+
+function renderCartModal() {
+  const body = document.getElementById("cartModalBody");
+  if (!body) return;
+  if (!cart.length) {
+    body.innerHTML = `<p class="hint" style="text-align:center; padding:18px 0;">A kosarad jelenleg üres.</p>`;
+    return;
+  }
+
+  let savedProfile = {};
+  try { savedProfile = JSON.parse(localStorage.getItem("tanya_cust_profile_v1") || "{}"); } catch (e) {}
+
+  const hasPreorder = cart.some(c => c.isPreorder);
+  const sumOnce = cart.reduce((a, b) => a + b.qty * b.price, 0);
+  const rowsHtml = cart.map((it, idx) => `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--border);">
+    <div>
+      <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+        <b>${esc(it.name)}</b>
+        ${it.isPreorder ? '<span class="badge badge-terra">⏳ Előrendelés</span>' : ''}
+      </div>
+      <div class="hint">${it.price > 0 ? fmt(it.price, 0) + " Ft" : "Egyeztetés szerint"} / ${esc(it.unit)}</div>
+    </div>
+    <div style="display:flex; align-items:center; gap:6px;">
+      <button class="btn btn-sm" onclick="stepCartItem(${idx}, -1)">−</button>
+      <b style="min-width:56px; text-align:center;">${formatOrderStepQty(it.qty)} ${esc(it.unit)}</b>
+      <button class="btn btn-sm" onclick="stepCartItem(${idx}, 1)">+</button>
+    </div>
+  </div>`).join("");
+
+  body.innerHTML = `
+    <div style="margin-bottom:12px;">${rowsHtml}</div>
+    ${hasPreorder ? `<div style="padding:9px 11px; background:var(--terra-soft); border:1px solid #ecc6b8; border-radius:9px; font-size:0.81rem; color:var(--terra); margin-bottom:12px;">
+      ⏳ <b>Előrendeléses tétel a kosárban:</b> ezekből jelenleg nincs készleten – amint elkészülnek, értesítünk az átvételről!
+    </div>` : ""}
+    <div style="display:flex; justify-content:space-between; font-size:1.05rem; font-weight:800; color:var(--sage-dark); margin-bottom:14px;">
+      <span>Részösszeg (1 alkalom):</span>
+      <span>${fmt(sumOnce, 0)} Ft</span>
+    </div>
+    <div class="form-grid">
+      <div class="form-full">
+        <label class="field-label">Ütemezés</label>
+        <select id="chkFreq">
+          <option value="1">1 alkalmas rendelés (${fmt(sumOnce, 0)} Ft)</option>
+          <option value="2">2 alkalmas bérlet (${fmt(sumOnce * 2, 0)} Ft)</option>
+          <option value="4">4 alkalmas bérlet (${fmt(sumOnce * 4, 0)} Ft)</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label">Neved *</label>
+        <input type="text" id="chkName" value="${esc(savedProfile.name || "")}" placeholder="Teljes neved" />
+      </div>
+      <div>
+        <label class="field-label">Telefonszám *</label>
+        <input type="tel" id="chkPhone" value="${esc(savedProfile.phone || "")}" placeholder="+36 30 ..." />
+      </div>
+      <div>
+        <label class="field-label">E-mail (visszaigazoláshoz)</label>
+        <input type="email" id="chkEmail" value="${esc(savedProfile.email || "")}" placeholder="pelda@email.hu" />
+      </div>
+      <div>
+        <label class="field-label">Átvételi pont / Zóna</label>
+        <select id="chkZone">
+          <option value="Jászfelsőszentgyörgy (Tanya)" ${savedProfile.zone === "Jászfelsőszentgyörgy (Tanya)" ? "selected" : ""}>Jászfelsőszentgyörgy (Tanya)</option>
+          <option value="Hatvan" ${savedProfile.zone === "Hatvan" ? "selected" : ""}>Hatvan</option>
+          <option value="Jászberény" ${savedProfile.zone === "Jászberény" ? "selected" : ""}>Jászberény</option>
+        </select>
+      </div>
+      <div class="form-full">
+        <label class="field-label">Megjegyzés (opcionális)</label>
+        <input type="text" id="chkNote" placeholder="Pl. mikorra szeretnéd, péntek délutáni átvétel..." />
+      </div>
+    </div>
+    <label style="display:flex; gap:8px; align-items:flex-start; font-size:0.8rem; margin-bottom:12px; cursor:pointer;">
+      <input type="checkbox" id="chkGdpr" style="width:17px;height:17px;accent-color:var(--sage);margin-top:2px;" />
+      <span>Elfogadom az <a href="javascript:void(0)" onclick="openGdprModal()" style="color:var(--sage-dark);font-weight:700;">Adatkezelési Tájékoztatót</a>.</span>
+    </label>
+    <button class="btn ${hasPreorder ? 'btn-terra' : 'btn-primary'} btn-lg" id="chkSubmitBtn" onclick="submitCartOrder()">✅ ${hasPreorder ? 'Rendelés / Előrendelés leadása' : 'Rendelés leadása'}</button>
+  `;
+}
+
+async function submitCartOrder() {
+  const name = (document.getElementById("chkName").value || "").trim();
+  const phone = (document.getElementById("chkPhone").value || "").trim();
+  const email = (document.getElementById("chkEmail").value || "").trim();
+  const zone = document.getElementById("chkZone").value || "Jászfelsőszentgyörgy (Tanya)";
+  const note = (document.getElementById("chkNote").value || "").trim();
+  const freq = parseInt(document.getElementById("chkFreq").value, 10) || 1;
+  const gdprOk = !!document.getElementById("chkGdpr").checked;
+
+  if (!name || (!phone && !email)) { showToast("Add meg a neved és elérhetőséged!", "warn"); return; }
+  if (!gdprOk) { showToast("Fogadd el az Adatkezelési Tájékoztatót!", "warn"); return; }
+
+  const btn = document.getElementById("chkSubmitBtn");
+  if (btn) { btn.disabled = true; btn.textContent = "⏳ Rendelés rögzítése..."; }
+  try { localStorage.setItem("tanya_cust_profile_v1", JSON.stringify({ name, phone, email, zone })); } catch (e) {}
+
+  // Group by origin AND pre-order flag so in-stock items get "Átadásra vár" and out-of-stock items get "Előrendelés"
+  const groups = {};
+  cart.forEach(c => {
+    const orig = c.origin === "Növényi eredetű" ? "Növényi eredetű" : "Állati eredetű";
+    const key = orig + "|" + (c.isPreorder ? "PRE" : "STD");
+    if (!groups[key]) groups[key] = { origin: orig, isPreorder: !!c.isPreorder, items: [] };
+    groups[key].items.push(c);
+  });
+
+  const salesRows = [];
+  const orderRecords = [];
+  const customerEntries = [];
+  const today = todayStr();
+
+  Object.values(groups).forEach(grp => {
+    const orig = grp.origin;
+    const isPre = grp.isPreorder;
+    const pref = orig === "Növényi eredetű" ? "#NOV-" : "#ALL-";
+    const oid = pref + Math.random().toString(36).slice(2, 7).toUpperCase();
+    const rowStatus = isPre ? "Előrendelés" : "Átadásra vár";
+
+    grp.items.forEach(it => {
+      salesRows.push({
+        date: today,
+        customer: name,
+        type: it.type,
+        item: it.name,
+        details: `${oid}${isPre ? " • ELŐRENDELÉS" : ""} • ${orig} • ${freq} alkalmas • ${zone}${phone ? " • " + phone : ""}${note ? " • " + note : ""}`,
+        qty: it.qty,
+        unitPrice: it.price,
+        status: rowStatus,
+        isPreorder: isPre,
+        orderId: oid,
+        origin: orig,
+        frequency: freq,
+        lot: ""
+      });
+    });
+    orderRecords.push({
+      id: oid, date: today, customer: name, phone, email, contact: [phone, email].filter(Boolean).join(" / "),
+      zone, origin: orig, frequency: freq, status: rowStatus, isPreorder: isPre, note
+    });
+    if (freq > 1) {
+      const firstBasket = grp.items.find(x => x.type === "Kosár / Csomag");
+      customerEntries.push({
+        name: `${name} (${oid})`,
+        phone, email, zone,
+        routeOrder: (state.customers || []).length + 1,
+        active: true,
+        basket: firstBasket ? firstBasket.name : grp.items[0].name,
+        qty: firstBasket ? firstBasket.qty : 1,
+        subWeek: 1, subTotal: freq, paid: false,
+        jarsOut: 0, cratesOut: 0, note: note || `Kamra ${freq} alkalmas bérlet`,
+        orderId: oid
+      });
+    }
+  });
+
+  if (!Array.isArray(state.sales)) state.sales = [];
+  salesRows.forEach(r => state.sales.unshift(r));
+  if (!Array.isArray(state.customerOrders)) state.customerOrders = [];
+  orderRecords.forEach(o => state.customerOrders.unshift(o));
+  if (!Array.isArray(state.customers)) state.customers = [];
+  customerEntries.forEach(c => state.customers.unshift(c));
+
+  await postCloudAction({ action: "customer_order", salesRows, orderRecords, customerEntries });
+
+  cart = [];
+  updateCartBadge();
+  closeCartModal();
+  renderAll();
+  showToast(`✅ Rendelésed rögzítve (${orderRecords.map(o => o.id).join(", ")})!`, "ok");
+}
+
+// ============================================================================
+// EVENTS, SURPLUS & FEEDBACK TABS
+// ============================================================================
+function renderEventsTab() {
+  const cont = document.getElementById("eventsContainer");
+  if (!cont) return;
+  const today = todayStr();
+  const list = (state.events || []).filter(e => !e.date || e.date >= today).sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+  const months = ["JAN", "FEB", "MÁR", "ÁPR", "MÁJ", "JÚN", "JÚL", "AUG", "SZE", "OKT", "NOV", "DEC"];
+
+  if (!list.length) {
+    cont.innerHTML = `<div class="card"><p class="hint" style="text-align:center; padding:18px 0;">Jelenleg nincs meghirdetett közelgő program. Nézz vissza később!</p></div>`;
+    return;
+  }
+
+  cont.innerHTML = `<div class="two-col">${list.map(ev => {
+    const dObj = ev.date ? new Date(ev.date + "T00:00:00") : null;
+    const mStr = dObj && !isNaN(dObj) ? months[dObj.getMonth()] : "TANYA";
+    const dayStr = dObj && !isNaN(dObj) ? dObj.getDate() : "•";
+    const booked = (ev.registrations || []).reduce((s, r) => s + (Number(r.guests) || 1), 0);
+    const cap = Number(ev.capacity) || 0;
+    const full = cap > 0 && booked >= cap;
+    return `<div class="event-card">
+      <div>
+        <div style="display:flex; gap:12px; align-items:flex-start; margin-bottom:10px;">
+          <div class="date-badge"><span>${mStr}</span><strong>${dayStr}</strong></div>
+          <div>
+            <span class="badge badge-sage">${esc(ev.category || "Program")}</span>
+            <h3 style="margin:4px 0 2px; font-size:1.02rem; color:var(--sage-dark);">${esc(ev.title)}</h3>
+            <div class="hint">🕒 ${esc(ev.time || "Egész nap")} • 📍 ${esc(ev.location || "Z Gen Tanya")}</div>
+          </div>
+        </div>
+        <p style="margin:0 0 10px; font-size:0.86rem;">${esc(ev.description || "")}</p>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; border-top:1px solid var(--border); padding-top:10px;">
+        <div style="font-size:0.84rem;">
+          <b>${Number(ev.price) > 0 ? fmt(ev.price, 0) + " Ft / fő" : "Ingyenes"}</b>
+          <span class="hint"> • ${cap > 0 ? `Szabad hely: ${Math.max(0, cap - booked)} / ${cap}` : `${booked} jelentkező`}</span>
+        </div>
+        <button class="btn btn-primary btn-sm" ${full ? "disabled" : ""} data-id="${esc(ev.id)}" data-title="${esc(ev.title)}" onclick="openEventRegModal(this.dataset.id, this.dataset.title)">${full ? "Betelt" : "✅ Jelentkezem"}</button>
+      </div>
+    </div>`;
+  }).join("")}</div>`;
+}
+
+function openEventRegModal(evId, evTitle) {
+  document.getElementById("evRegId").value = evId;
+  document.getElementById("evRegTitle").textContent = "📅 Jelentkezés: " + evTitle;
+  document.getElementById("eventRegModal").classList.add("open");
+}
+
+function closeEventRegModal() {
+  document.getElementById("eventRegModal").classList.remove("open");
+}
+
+async function submitEventRegistration() {
+  const evId = document.getElementById("evRegId").value;
+  const name = (document.getElementById("evRegName").value || "").trim();
+  const contact = (document.getElementById("evRegContact").value || "").trim();
+  const guests = Math.max(1, parseInt(document.getElementById("evRegGuests").value, 10) || 1);
+  const note = (document.getElementById("evRegNote").value || "").trim();
+  const gdprOk = !!document.getElementById("evRegGdpr").checked;
+  if (!name || !contact) { showToast("Add meg a neved és elérhetőséged!", "warn"); return; }
+  if (!gdprOk) { showToast("Fogadd el az Adatkezelési Tájékoztatót!", "warn"); return; }
+
+  const reg = { id: "r_" + Date.now().toString(36), name, contact, guests, note, createdAt: new Date().toISOString() };
+  const ev = (state.events || []).find(x => x.id === evId);
+  if (ev) {
+    if (!Array.isArray(ev.registrations)) ev.registrations = [];
+    ev.registrations.push(reg);
+  }
+  await postCloudAction({ action: "event_register", eventId: evId, registration: reg });
+  closeEventRegModal();
+  renderEventsTab();
+  showToast("✅ Jelentkezésed sikeresen rögzítve!", "ok");
+}
+
+function renderSurplusTab() {
+  const cont = document.getElementById("surplusContainer");
+  if (!cont) return;
+  const votesObj = state.surplusVotes || {};
+  const hiddenLow = new Set((state.hiddenSurplusCrops || []).map(x => String(x || "").trim().toLowerCase()));
+  const crops = Object.keys(votesObj).filter(c => {
+    if (hiddenLow.has(String(c || "").trim().toLowerCase())) return false;
+    const opts = votesObj[c];
+    return opts && typeof opts === "object" && Object.keys(opts).length > 0;
+  });
+  let myVotes = {};
+  try { myVotes = JSON.parse(localStorage.getItem(MY_VOTES_KEY) || "{}"); } catch (e) {}
+
+  if (!crops.length) {
+    cont.innerHTML = `<div class="card"><p class="hint" style="text-align:center;">Jelenleg nincs aktív felesleg-szavazás.</p></div>`;
+    return;
+  }
+
+  cont.innerHTML = `<div class="two-col">${crops.map(crop => {
+    const opts = Object.entries(votesObj[crop] || {}).sort((a, b) => (Number(b[1]) || 0) - (Number(a[1]) || 0));
+    const tot = opts.reduce((s, [, c]) => s + (Number(c) || 0), 0);
+    const votedOpt = myVotes[crop] || "";
+    return `<div class="card" style="margin:0;">
+      <div class="card-header">
+        <h2>🗳️ ${esc(crop)} – Mi készüljön belőle?</h2>
+        <span class="badge badge-sage">${tot} szavazat</span>
+      </div>
+      ${opts.map(([opt, cnt]) => {
+        const pct = tot > 0 ? Math.round(((Number(cnt) || 0) / tot) * 100) : 0;
+        const isMine = votedOpt === opt;
+        return `<button class="vote-option-btn" data-crop="${esc(crop)}" data-opt="${esc(opt)}" onclick="castSurplusVote(this.dataset.crop, this.dataset.opt)">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:0.86rem;">
+            <b>${isMine ? "✅ " : ""}${esc(opt)}</b>
+            <span><b>${pct}%</b> (${cnt})</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        </button>`;
+      }).join("")}
+    </div>`;
+  }).join("")}</div>`;
+}
+
+async function castSurplusVote(crop, opt) {
+  let myVotes = {};
+  try { myVotes = JSON.parse(localStorage.getItem(MY_VOTES_KEY) || "{}"); } catch (e) {}
+  if (myVotes[crop]) { showToast("Erre a terményre már szavaztál!", "warn"); return; }
+  myVotes[crop] = opt;
+  try { localStorage.setItem(MY_VOTES_KEY, JSON.stringify(myVotes)); } catch (e) {}
+  if (!state.surplusVotes) state.surplusVotes = {};
+  if (!state.surplusVotes[crop]) state.surplusVotes[crop] = {};
+  state.surplusVotes[crop][opt] = (Number(state.surplusVotes[crop][opt]) || 0) + 1;
+  renderSurplusTab();
+  await postCloudAction({ action: "surplus_vote", crop, option: opt });
+  showToast("🗳️ Köszönjük a szavazatod!", "ok");
+}
+
+function renderFeedbackTab() {
+  const cont = document.getElementById("feedbackContainer");
+  if (!cont) return;
+  const list = state.customerFeedback || [];
+  const prodNames = Array.from(new Set(["Általános", ...buildCatalog().map(x => x.name)]));
+
+  cont.innerHTML = `<div class="two-col">
+    <div class="card" style="margin:0;">
+      <div class="card-header"><h2>✍️ Írj visszajelzést!</h2></div>
+      <div class="form-grid">
+        <div>
+          <label class="field-label">Neved *</label>
+          <input type="text" id="fbName" placeholder="Pl. Kovács Eszter" />
+        </div>
+        <div>
+          <label class="field-label">Értékelés</label>
+          <select id="fbRating">
+            <option value="5">★★★★★ (5 – Kiváló)</option>
+            <option value="4">★★★★☆ (4 – Nagyon jó)</option>
+            <option value="3">★★★☆☆ (3 – Jó)</option>
+            <option value="2">★★☆☆☆ (2 – Megfelelő)</option>
+            <option value="1">★☆☆☆☆ (1 – Gyenge)</option>
+          </select>
+        </div>
+        <div class="form-full">
+          <label class="field-label">Termék</label>
+          <select id="fbProduct">${prodNames.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("")}</select>
+        </div>
+        <div class="form-full">
+          <label class="field-label">Véleményed *</label>
+          <textarea id="fbComment" rows="3" placeholder="Hogy ízlett a sajt, tej vagy kosár?"></textarea>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-lg" onclick="submitFeedback()">⭐ Vélemény beküldése</button>
+    </div>
+
+    <div class="card" style="margin:0;">
+      <div class="card-header"><h2>⭐ Vásárlói vélemények (${list.length})</h2></div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        ${list.length ? list.map(fb => {
+          const r = Math.max(1, Math.min(5, Number(fb.rating) || 5));
+          return `<div style="background:var(--cream); border:1px solid var(--border); border-radius:10px; padding:11px 13px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+              <b>${esc(fb.name)}</b>
+              <span style="color:#d99b1c;">${"★".repeat(r)}${"☆".repeat(5 - r)}</span>
+            </div>
+            <div style="margin-bottom:5px;"><span class="badge badge-sage">${esc(fb.product || "Általános")}</span> <span class="hint">${esc(fb.date || "")}</span></div>
+            <div style="font-size:0.86rem;">${esc(fb.comment)}</div>
+          </div>`;
+        }).join("") : '<p class="hint">Légy te az első, aki értékelést ír!</p>'}
+      </div>
+    </div>
+  </div>`;
+}
+
+async function submitFeedback() {
+  const name = (document.getElementById("fbName").value || "").trim();
+  const rating = parseInt(document.getElementById("fbRating").value, 10) || 5;
+  const product = document.getElementById("fbProduct").value || "Általános";
+  const comment = (document.getElementById("fbComment").value || "").trim();
+  if (!name || !comment) { showToast("Add meg a neved és a véleményed!", "warn"); return; }
+  const feedback = { id: "fb_" + Date.now().toString(36), date: todayStr(), name, product, rating, comment };
+  if (!Array.isArray(state.customerFeedback)) state.customerFeedback = [];
+  state.customerFeedback.unshift(feedback);
+  await postCloudAction({ action: "customer_feedback", feedback });
+  renderFeedbackTab();
+  showToast("⭐ Köszönjük a visszajelzésed!", "ok");
+}
+
+function openGdprModal() {
+  const cfg = Object.assign({
+    controllerName: "Z Gen Tanya – Családi Őstermelői Gazdaság",
+    address: "5130 Jászfelsőszentgyörgy, Tanya",
+    email: "info@zgentanya.hu",
+    phone: "+36 30 000 0000",
+    felir: "AA-0000000"
+  }, state.gdprConfig || {});
+  document.getElementById("gdprModalBody").innerHTML = `
+    <div style="background:var(--cream); border:1px solid var(--border); border-radius:10px; padding:12px;">
+      <b>1. Adatkezelő adatai</b><br>
+      Név: <b>${esc(cfg.controllerName)}</b><br>
+      Cím: ${esc(cfg.address)}<br>
+      E-mail: ${esc(cfg.email)} • Telefon: ${esc(cfg.phone)}<br>
+      Őstermelői / FELIR azonosító: ${esc(cfg.felir)}
+    </div>
+    <div><b>2. Kezelt adatok köre:</b> Kizárólag a rendelés, előrendelés vagy rendezvény-jelentkezés teljesítéséhez szükséges név, telefonszám, e-mail cím, átvételi zóna és megjegyzés.</div>
+    <div><b>3. Jogalap és tárolás:</b> Szerződés teljesítése (GDPR 6. cikk (1) b)) és számviteli kötelezettség; az adatokat kizárólag a gazdaság saját rendszerében kezeljük, harmadik félnek reklámcélra nem adjuk át.</div>
+  `;
+  document.getElementById("gdprModal").classList.add("open");
+}
+
+function closeGdprModal() {
+  document.getElementById("gdprModal").classList.remove("open");
+}
+
+function renderAll() {
+  const gdpr = state.gdprConfig || {};
+  if (gdpr.controllerName) {
+    const fInfo = document.getElementById("footerInfo");
+    if (fInfo) fInfo.textContent = `${gdpr.controllerName} • ${gdpr.address || ""}`;
+  }
+  updateCartBadge();
+  renderCatalog();
+  renderEventsTab();
+  renderSurplusTab();
+  renderFeedbackTab();
+}
+
+// Init
+initConfig();
+renderAll();
+if (scriptUrl) pullFromCloud(true);
+window.addEventListener("storage", (ev) => {
+  if (ev.key === "tanya_state_v2" && ev.newValue) {
+    try {
+      state = Object.assign(getFallbackState(), JSON.parse(ev.newValue));
+      renderAll();
+    } catch (e) {}
+  }
+});
+</script>
+</body>
+</html>
